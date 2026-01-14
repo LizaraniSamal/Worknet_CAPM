@@ -1,0 +1,44 @@
+CW_ITM_WN_TASKS:
+  TASK_ID: getAllTasks./id
+  SYSTEM_ID: "@(SCP)"
+  TASK_TYPE: getAllTasks./activityId
+  PROCESS_NAME: getAllTasks./workflowDefinitionId
+  PROCESS_ID: getAllTasks./workflowInstanceId
+  TASK_DESC: getAllTasks./subject
+  STATUS: getAllTasks./status
+  PRIORITY: "@(0)"
+  COMP_DEADLINE: getAllTasks./dueDate
+  CRITICAL_DEADLINE: getAllTasks./dueDate
+  CREATED_BY: _name
+  CREATED_ON: getAllTasks./createdAt
+  UPDATED_BY: getAllTasks./processor
+  UPDATED_ON: getAllTasks./lastChangedAt
+  COMPLETED_AT: getAllTasks./completedAt
+  COMPLETED_BY: getAllTasks./processor
+
+CW_ITM_WN_PROCESS:
+  PROCESS_ID: getAllTasks./workflowInstanceId
+  SYSTEM_ID: "@(SCP)"
+  PROCESS_NAME: getAllTasks./workflowDefinitionId
+  PROCESS_DESC: getAllTasks./workflowDefinitionId
+  
+CW_ITM_WN_TASK_OWNERS:
+  TASK_ID: getAllTasks./id
+  SYSTEM_ID: "@(SCP)"
+  OWNER_ID: getAllTasks./recipientUsers||getAllTasks./recipientGroups
+  CREATED_BY: _name
+  CREATED_ON: getAllTasks./createdAt
+  UPDATED_BY: getAllTasks./createdBy
+  UPDATED_ON: getAllTasks./lastChangedAt
+  OWNER_TYPE: '@(USER)'
+  IS_PRIMARY: "@(true)"
+
+CW_ITM_WN_TASK_ATTRIBUTES:
+  TASK_ID: getAllTasks./id
+  SYSTEM_ID: "@(SCP)"
+  ATTR_KEY: getAllTasks./attributes/id
+  ATTR_VALUE: getAllTasks./attributes/value
+  CREATED_BY: _name
+  CREATED_ON: getAllTasks./createdAt
+  UPDATED_BY: getAllTasks./createdBy
+  UPDATED_ON: getAllTasks./lastChangedAt

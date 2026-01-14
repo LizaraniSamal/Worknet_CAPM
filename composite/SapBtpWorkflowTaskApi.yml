@@ -1,0 +1,81 @@
+---
+compositeApiName: SapBtpWorkflowTaskApi
+
+compositeRequest:
+
+  - method: POST
+    path: ${TOKEN_URL}
+    referenceId: getAccessToken
+    multiValues:
+      grant_type: client_credentials
+      client_id: ${CLIENT_ID}
+      client_secret: ${CLIENT_SECRET}
+      response_type: token
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+      Application-Interface-Key: saptest0
+    isCallMandatory: true
+    isAction: false
+    actionSuccessCode: 204
+
+
+  - method: GET
+    path: ${TASK_API_URL}/task-instances
+    referenceId: getAllTasks
+    params:
+      status:
+        - READY
+        - RESERVED
+        - COMPLETED
+        - CANCELED
+      $inlinecount: allpages
+      $top: 100
+      $orderby: lastChangedAt desc
+      $expand: attributes
+      workflowDefinitionId: eu10.incture-cherrywork-dev.leavere.leave_req
+    headers:
+      Content-Type: application/json
+      Authorization: Bearer @(getAccessToken./access_token)
+      Application-Interface-Key: saptest0
+    isCallMandatory: true
+    isAction: false
+    actionSuccessCode: 204
+
+
+  - method: GET
+    path: ${PROCESS_API_URL}/workflow-instances
+    referenceId: getAllProcess
+    params:
+      status:
+        - RUNNING
+        - SUSPENDED
+        - ERRONEOUS
+      $inlinecount: allpages
+      definitionId: eu10.incture-cherrywork-dev.leavere.leave_req
+      $orderby: startedAt desc
+    headers:
+      Content-Type: application/json
+      Authorization: Bearer @(getAccessToken./access_token)
+      Application-Interface-Key: saptest0
+    isCallMandatory: false
+    isAction: false
+    actionSuccessCode: 204
+
+
+  - method: GET
+    path: ${PROCESS_API_URL}/workflow-instances
+    referenceId: getCompletedProcess
+    params:
+      status:
+        - CANCELED
+        - COMPLETED
+      $inlinecount: allpages
+      definitionId: eu10.incture-cherrywork-dev.leavere.leave_req
+      $orderby: completedAt desc
+    headers:
+      Content-Type: application/json
+      Authorization: Bearer @(getAccessToken./access_token)
+      Application-Interface-Key: saptest0
+    isCallMandatory: false
+    isAction: false
+    actionSuccessCode: 204

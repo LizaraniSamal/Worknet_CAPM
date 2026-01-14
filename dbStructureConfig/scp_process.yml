@@ -1,0 +1,13 @@
+CW_ITM_WN_PROCESS:
+  PROCESS_ID: getAllProcess./id
+  SYSTEM_ID: "@(SCP)"
+  PROCESS_NAME: getAllProcess./definitionId
+  PROCESS_DESC: getAllProcess./subject
+  SUBJECT: getAllProcess./subject
+  REQUEST_ID: getAllProcess./businessKey
+  COMPLETED_AT: getAllProcess./completedAt
+  CREATED_BY: _name
+  UPDATED_BY: _name
+  UPDATED_ON: getAllProcess./startedAt
+  CREATED_ON: getAllProcess./startedAt
+  PROCESS_STATUS: getAllProcess./status

@@ -1,0 +1,34 @@
+SCP_TASK:
+  compositeApiName: SapBtpWorkflowTaskApi
+  keyConfigName: mdgattributekeys
+  dbStructureFileName: scp_tasks
+  origin: SCP
+  compositeRequest:
+    - referenceId: getAccessToken
+      isCallMandatory: true
+    - referenceId: getAllTasks
+      isCallMandatory: true
+
+
+SCP_PROCESSESS:
+  compositeApiName: SapBtpWorkflowTaskApi
+  keyConfigName: mdgattributekeys
+  dbStructureFileName: scp_process
+  origin: SCP
+  compositeRequest:
+    - referenceId: getAccessToken
+      isCallMandatory: true
+    - referenceId: getAllProcess
+      isCallMandatory: true
+      
+SCP_COMPLETEDPROCESSESS:
+  compositeApiName: SapBtpWorkflowTaskApi
+  keyConfigName: mdgattributekeys
+  dbStructureFileName: scp_completed_process
+  origin: SCP
+  compositeRequest:
+    - referenceId: getAccessToken
+      isCallMandatory: true
+    - referenceId: getCompletedProcess
+      isCallMandatory: true
+      

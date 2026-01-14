@@ -1,0 +1,28 @@
+{
+  "profiles": ["hana"],
+
+  "requires": {
+    "db": {
+      "kind": "hana",
+      "credentials": {
+        "host": "c6217cff-ccbd-4e82-8ad6-27cdc04d02a0.hna0.prod-eu10.hanacloud.ondemand.com:443?encrypt=true&validateCertificate=true&currentschema=CW-IWM-SCHEMA-QA",
+        "port": 443,
+        "user": "CW-IWM-SCHEMA",
+        "password": "Ig4F04-ZDgaUR.mjGvlHBFSpOUWg-Dq6B9ibC_v01SfGGAuLg0DZgrLi4Dig9jg02vwVihHQv2aIgnkxYnN5yaTVadYqU6FSJ-yipzkoAHav6b2DjAt_PxKFOE6MYdkl",
+        "database": "SBX-Dev",
+        "currentSchema": "CW-IWM-SCHEMA",
+        "encrypt": true,
+        "sslValidateCertificate": false
+      },
+      "pool": {
+        "min": 0,
+        "max": 5,
+        "acquireTimeoutMillis": 60000,
+        "idleTimeoutMillis": 60000
+      }
+
+    }
+  }
+}
+
+
