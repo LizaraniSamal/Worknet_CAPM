@@ -17,7 +17,7 @@
       "pool": {
         "min": 0,
         "max": 5,
-        "acquireTimeoutMillis": 60000,
+        "acquireTimeoutMillis": 600000,
         "idleTimeoutMillis": 60000
       }
 
